@@ -1,5 +1,11 @@
 import { computed } from '@angular/core';
-import { signalStore, withComputed, withState } from '@ngrx/signals';
+import {
+  patchState,
+  signalStore,
+  withComputed,
+  withMethods,
+  withState,
+} from '@ngrx/signals';
 
 type Book = {
   id: number;
@@ -21,5 +27,12 @@ export const BookStore = signalStore(
       () =>
         store.book() ?? ({ id: 0, author: 'n/a', title: 'n/a' } satisfies Book),
     ),
+  })),
+  withMethods((store) => ({
+    setBook: (book: Book) =>
+      patchState(store, (state) => ({
+        ...state,
+        book,
+      })),
   })),
 );
