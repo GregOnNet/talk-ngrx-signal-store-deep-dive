@@ -25,7 +25,7 @@ export const BookStore = signalStore(
   { providedIn: 'root' },
   withState(initialState),
   withProps(() => ({
-    logger: inject(Logger),
+    _logger: inject(Logger), // _ underscores are used to mark internal members of the store.
   })),
   withComputed((store) => ({
     bookOrDefault: computed(
@@ -40,7 +40,7 @@ export const BookStore = signalStore(
         book,
       }));
 
-      store.logger.log(`Set book "${book.title}" (${book.id})`);
+      store._logger.log(`Set book "${book.title}" (${book.id})`);
     },
   })),
 );
